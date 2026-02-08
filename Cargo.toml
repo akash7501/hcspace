@@ -1,0 +1,16 @@
+[package]
+name = "hcspace_2"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "hc"
+path = "src/main.rs"
+
+
+[dependencies]
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.37", features = ["macros", "rt-multi-thread"] }
+rpassword = "7.0"

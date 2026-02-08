@@ -1,0 +1,21 @@
+# Rust
+/target/
+
+# Node / Playwright
+node_modules/
+playwright/node_modules/
+playwright/.cache/
+ms-playwright/
+
+# Runtime secrets & state
+session.json
+credentials.json
+.env
+
+# Logs
+*.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
