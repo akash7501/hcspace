@@ -90,26 +90,6 @@ npm --version
 
 These will be installed automatically in setup, but listed here for clarity.
 
-Make sure these are installed on your system:
-
-* **Rust** (stable)
-
-  ```bash
-  rustc --version
-  ```
-* **Node.js** (v18+ recommended)
-
-  ```bash
-  node --version
-  ```
-* **npm**
-
-  ```bash
-  npm --version
-  ```
-
----
-
 ## ⚙️ Setup Instructions
 
 ### 1️⃣ Clone the repository
