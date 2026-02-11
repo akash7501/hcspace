@@ -196,6 +196,19 @@ hc out "Worked on backend tasks"
 
 ---
 
+### hc backdate
+
+/* =========================
+   CLI
+   -------------------------
+   Manual:
+     node backdate_entry.js 2026-02-02 8 "Worked on export"
+
+   Auto:
+     node backdate_entry.js --auto 8 "Backlog work"
+========================= */
+
+
 ## ⏰ Scheduling (Example)
 
 ### Windows Task Scheduler
@@ -205,45 +218,5 @@ hc out "Worked on backend tasks"
   * **Punch In** → 10:00 AM (Mon–Fri): `hc in`
   * **Punch Out** → 7:00 PM (Mon–Fri): `hc out "Auto punch out"`
 
-For command-line creation of scheduled tasks (run as Administrator):
-
-```powershell
-schtasks /create /sc weekly /d MON,TUE,WED,THU,FRI /st 10:00 /tn "HC Punch In" /tr "C:\tools\hc\hc.exe in" /rl highest
-
-schtasks /create /sc weekly /d MON,TUE,WED,THU,FRI /st 19:00 /tn "HC Punch Out" /tr "C:\tools\hc\hc.exe out Auto punch-out" /rl highest
-```
-
----
-
-## 🔐 Security Notes
-
-* **No credentials or sessions are committed**
-* Runtime files like `session.json` and `credentials.json` are ignored
-* No direct API calls or CSRF bypassing
-* All actions occur within a trusted browser context
-
----
-
-## 📌 Why This Approach
-
-* Direct API calls fail due to CSRF & origin enforcement
-* Browser context is mandatory for backend trust
-* Playwright provides reliability without fragile reverse-engineering
-* Rust ensures strong orchestration, safety, and performance
-
----
-
-## 📄 License
-
-For educational and personal automation use.
-
----
-
-If you want, I can:
-
-* tailor this README for **public GitHub visibility**
-* add **architecture diagrams**
-* simplify it for **recruiter-facing projects**
-* add **cron examples for Linux / AWS**
 
 Just tell me 👊
