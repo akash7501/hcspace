@@ -12,7 +12,6 @@ function send(obj, code = 0) {
   let serverResponse = null;
 
   try {
-    // ---- session must exist ----
     if (!fs.existsSync('session.json')) {
       throw new Error('SESSION_NOT_FOUND');
     }
@@ -27,7 +26,6 @@ function send(obj, code = 0) {
 
     const page = await context.newPage();
 
-    // ---- capture backend response (SOURCE OF TRUTH) ----
    page.on('response', async (r) => {
   if (r.url().includes('/api/v1/timesheets/punch-in')) {
     try {
@@ -55,31 +53,25 @@ function send(obj, code = 0) {
 });
 
 
-    // ---- open dashboard ----
     await page.goto('https://atlas.humancloud.dev/dashboard', {
       waitUntil: 'domcontentloaded',
     });
 
-    // ---- session expired ----
     if (page.url().includes('/login')) {
       throw new Error('SESSION_EXPIRED');
     }
 
-    // ---- REAL Punch In button ----
     const punchInBtn = page.locator('button', { hasText: 'Punch In' });
 
     await punchInBtn.waitFor({ state: 'visible', timeout: 15000 });
 
-    // ensure enabled (React validation / geo ready)
     await page.waitForFunction(
       btn => !btn.disabled,
       await punchInBtn.elementHandle()
     );
 
-    // ---- CLICK ----
     await punchInBtn.click();
 
-    // ---- wait for backend confirmation ----
     await page.waitForResponse(
       r =>
         r.url().includes('/api/v1/timesheets/punch-in') &&

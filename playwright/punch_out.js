@@ -61,22 +61,18 @@ function send(obj, code = 0) {
       throw new Error('SESSION_EXPIRED');
     }
 
-    // ✅ WAIT FOR PUNCH OUT BUTTON DIRECTLY
     const punchOutBtn = page.locator('button', { hasText: /^Punch Out$/ });
 
     await punchOutBtn.waitFor({ state: 'visible', timeout: 20000 });
 
-    // 🔑 wait until enabled (THIS was the blocker)
     await page.waitForFunction(() => {
       const btn = [...document.querySelectorAll('button')]
         .find(b => b.textContent?.trim() === 'Punch Out');
       return btn && !btn.disabled;
     }, { timeout: 30000 });
 
-    // Click → opens modal
     await punchOutBtn.click();
 
-    // Modal
     const modal = page.locator('div[role="dialog"]');
     await modal.waitFor({ timeout: 10000 });
 
@@ -84,7 +80,6 @@ function send(obj, code = 0) {
       await modal.locator('textarea').fill(note);
     }
 
-    // Confirm inside modal
     const confirmBtn = modal.locator('button', { hasText: /^Punch Out$/ });
 
     await page.waitForFunction(() => {
@@ -95,7 +90,6 @@ function send(obj, code = 0) {
 
     await confirmBtn.click();
 
-    // Backend = truth
     await page.waitForResponse(
       r => r.url().includes('/api/v1/timesheets/punch-out') && r.status() === 201,
       { timeout: 20000 }

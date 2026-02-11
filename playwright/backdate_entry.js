@@ -20,16 +20,10 @@ const DESC = IS_AUTO
   ? args.slice(2).join(' ') || 'Backdated entry'
   : args.slice(2).join(' ') || 'Backdated entry';
 
-/* =========================
-   CONSTANTS
-========================= */
 
 const SESSION_FILE = 'session.json';
 const GEO = { latitude: 18.55073865, longitude: 73.7942770 };
 
-/* =========================
-   HELPERS
-========================= */
 
 function send(obj, code = 0) {
   process.stdout.write(JSON.stringify(obj));
@@ -55,15 +49,12 @@ async function clearAndType(page, locator, value) {
   await page.keyboard.press('KeyA');
   await page.keyboard.up('Control');
   await page.keyboard.type(value, { delay: 40 });
-  await page.keyboard.press('Tab'); // 🔴 REQUIRED for React validation
+  await page.keyboard.press('Tab'); 
 }
 
-/* =========================
-   CORE FORM SUBMIT
-========================= */
+
 
 async function submitBackdateForm(page, dayNumber, hours, desc) {
-  // DATE
   await page.locator('text=Pick a date').click();
 
   const calendar = page.locator('[role="dialog"], [role="grid"]').last();
@@ -76,7 +67,6 @@ async function submitBackdateForm(page, dayNumber, hours, desc) {
   await dayBtn.waitFor({ timeout: 5000 });
   await dayBtn.click();
 
-  // HOURS
   const hoursInput = page
     .locator('label:has-text("Hours Worked")')
     .locator('..')
@@ -120,9 +110,7 @@ async function submitBackdateForm(page, dayNumber, hours, desc) {
   await waitForApi;
 }
 
-/* =========================
-   MAIN
-========================= */
+
 
 (async () => {
   try {
@@ -140,9 +128,7 @@ async function submitBackdateForm(page, dayNumber, hours, desc) {
 
     const page = await context.newPage();
 
-    /* =========================
-       OPEN TIMESHEET → CALENDAR
-    ========================= */
+
 
     await page.goto('https://atlas.humancloud.dev/timesheet', {
       waitUntil: 'domcontentloaded',

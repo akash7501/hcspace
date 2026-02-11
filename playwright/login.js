@@ -4,9 +4,9 @@ import fs from 'fs';
 const SESSION_FILE = 'session.json';
 const LOGIN_URL = 'https://atlas.humancloud.dev/login';
 
-/** 🔐 STATIC CREDENTIALS (TEMPORARY) */
-const EMAIL = 'akash.chavan@humancloud.co.in';
-const PASSWORD = 'Akash@7501';
+const EMAIL = process.env.EMAIL;
+const PASSWORD = process.env.PASSWORD;
+
 
 function send(obj, code = 0) {
   process.stdout.write(JSON.stringify(obj));
@@ -29,7 +29,6 @@ function send(obj, code = 0) {
         : undefined,
     });
 
-    // 🚫 Block heavy resources (speed boost)
     await context.route('**/*', route => {
       const type = route.request().resourceType();
       if (['image', 'font', 'media'].includes(type)) {
@@ -41,7 +40,6 @@ function send(obj, code = 0) {
 
     const page = await context.newPage();
 
-    // 🟢 Try landing page first (reuse session)
     await page.goto('https://atlas.humancloud.dev', {
       waitUntil: 'domcontentloaded',
     });
@@ -58,7 +56,6 @@ function send(obj, code = 0) {
       });
     }
 
-    // 🔐 Login flow
     await page.goto(LOGIN_URL, { waitUntil: 'domcontentloaded' });
 
     await page.fill('input[type="email"]', EMAIL);
@@ -69,7 +66,6 @@ function send(obj, code = 0) {
       page.click('button:has-text("Sign in")'),
     ]);
 
-    // ✅ Save session
     const state = await context.storageState();
     fs.writeFileSync(SESSION_FILE, JSON.stringify(state, null, 2));
 
